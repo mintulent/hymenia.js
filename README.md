@@ -1,22 +1,18 @@
 # HmJS
 
-The semi-offical JavaScript SDK for the Hymenia API.
+The semi-official JavaScript SDK for the Hymenia API. Needs Node 22 or newer.
 
-## Example Ping-pong command
 ```js
-import { HmJS } from "./src/client.js";
+import { HmJS } from "@mintulent/hmjs";
 
-const hm = new HmJS({
-  token: hm.app...,
+const client = new HmJS({ token: process.env.TOKEN });
+
+client.on("ready", (user) => console.log(`Logged in as ${user.username}`));
+client.on("error", console.error);
+
+client.on("message", async (message) => {
+  if (message.content === "!ping") await message.chat.send("Pong!");
 });
 
-// call this when your bot receives a message
-async function handleMessage(message) {
-  if (message.content?.trim() !== "!ping") return;
-
-  await hm.sendMessage({
-    chat_id: message.chat_id,
-    content: "Pong!",
-  });
-}
+await client.connect();
 ```
